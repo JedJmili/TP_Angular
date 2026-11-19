@@ -1,0 +1,17 @@
+<header class="topbar"><a class="brand" href="./"><span class="brand-icon">A</span> Angular <span class="muted">/ RT4</span></a><span class="pill">TP 01 · 2026 / 2027</span></header>
+<main>
+ <div class="intro"><p class="eyebrow">ATELIER DE DÉVELOPPEMENT WEB</p><h1>Les bases, en pratique<span>.</span></h1><p>Composants, interactions, directives et services Angular.</p></div>
+ <nav aria-label="Exercices du TP">@for (tab of tabs; track tab; let i = $index) {<button type="button" [class.active]="active() === tab" [attr.aria-current]="active() === tab ? 'page' : null" (click)="active.set(tab)"><span class="tab-number">0{{i + 1}}</span>{{tab}}</button>}</nav>
+ <section class="workspace">
+ @switch (active()) {
+  @case ('Couleurs') {<app-color />}
+  @case ('Calcul TTC') {<app-ttc />}
+  @case ('CVTech') {<app-cv />}
+  @case ('Mini Word') {<app-mini-word />}
+  @case ('Arc-en-ciel') {<app-rainbow />}
+  @case ('Todo') {<app-todo />}
+  @case ('WeekTodo') {<app-week-todo />}
+ }
+ </section>
+ <footer><span>Jed · Baha · Yassine · Saif · Oussema · Ghaith · Aziz</span><span>TP 1 — Aymen Sellaouti</span></footer>
+</main>
