@@ -19,6 +19,10 @@ describe('TodoService',()=>{
   s.addTodo(' Nom ',' Contenu ');s.addTodo('Nom','Contenu');expect(s.getTodos()).toHaveLength(2);
   expect(s.getTodos()[0].name).toBe('Nom');s.deleteTodo(s.getTodos()[0].id);expect(s.getTodos()).toHaveLength(1);expect(s.getTodos()[0].id).toBe(2);
  });
+ it('conserve une suppression inconnue sans modifier la liste',()=>{
+  const s=new TodoService();s.addTodo('TP','Angular');const before=s.getTodos();
+  s.deleteTodo(404);expect(s.getTodos()).toBe(before);
+ });
  it('isole les listes de chaque instance (WeekTodo)',()=>{
   const lundi=new TodoService(),mardi=new TodoService();lundi.addTodo('TP','Angular');expect(mardi.getTodos()).toEqual([]);
  });
