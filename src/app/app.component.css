@@ -1,0 +1,168 @@
+.topbar {
+  height: 90px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(5vw, 24px);
+  background: #fbfcf8;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    800 21px Manrope,
+    sans-serif;
+  text-decoration: none;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--accent);
+  border-radius: 10px;
+  width: 39px;
+  height: 39px;
+}
+.muted {
+  color: #89938b;
+  font-weight: 500;
+}
+.pill {
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 8px 13px;
+  font-size: 12px;
+  color: #637368;
+  white-space: nowrap;
+}
+.pill {
+  background: white;
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 5vw;
+}
+.intro {
+  padding: 50px 0 36px;
+}
+h1 {
+  font:
+    800 clamp(28px, 4vw, 48px) / 1.15 Manrope,
+    sans-serif;
+  letter-spacing: -1.8px;
+  margin: 0 0 15px;
+}
+h1 span {
+  color: #80a85f;
+}
+.intro > p:last-child {
+  font-size: 15px;
+  color: #798578;
+  margin: 0;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6d7b70;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+nav button:hover {
+  background: #eaf0e4;
+}
+nav button.active {
+  color: white;
+  background: var(--green);
+}
+.tab-number {
+  font-size: 10px;
+  opacity: 0.55;
+}
+.workspace {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  min-height: 390px;
+  box-shadow: 0 6px 22px #294a3503;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #909b87;
+  font-size: 10px;
+  padding: 25px 2px 35px;
+}
+@media (min-width: 1500px) {
+  main {
+    padding: 0 55px;
+  }
+}
+@media (max-width: 1050px) {
+  .workspace {
+    padding: 24px;
+  }
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    padding: 10px;
+  }
+}
+@media (max-width: 650px) {
+  .topbar {
+    height: 72px;
+    padding: 0 20px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .pill {
+    font-size: 9px;
+    padding: 6px;
+  }
+  .intro {
+    padding: 30px 0;
+  }
+  main {
+    padding: 0 18px;
+  }
+  h1 {
+    letter-spacing: -1px;
+  }
+  .workspace {
+    padding: 20px 16px;
+  }
+  nav button {
+    font-size: 11px;
+    padding: 10px 8px;
+    gap: 5px;
+  }
+  .tab-number {
+    font-size: 9px;
+  }
+  footer {
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,12 @@
+<div class="cv-list" aria-label="Liste des candidats">
+  @for (cv of cvs(); track cv.id; let odd = $odd) {
+    <app-cv-item
+      [cv]="cv"
+      [alternate]="odd"
+      [selected]="selectedId() === cv.id"
+      (selectCv)="selectCv.emit($event)"
+    />
+  } @empty {
+    <p>Aucun candidat.</p>
+  }
+</div>

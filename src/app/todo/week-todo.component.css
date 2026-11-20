@@ -1,0 +1,21 @@
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.week-grid app-todo {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .week-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+  .week-grid {
+    gap: 18px;
+  }
+}

@@ -7,7 +7,7 @@ Correction pédagogique des exercices du TP d'Aymen Sellaouti, à partir des fic
 Prérequis : Node.js 20.19+, 22.12+ ou 24+ compatible avec Angular 20.3, et npm.
 
 ```powershell
-cd "C:\Users\jadjm\Downloads\web\tp-angular"
+cd "C:\Users\jadjm\Downloads\web\TP_Angular"
 npm ci
 npm start
 ```
@@ -45,7 +45,7 @@ Voir [REPARTITION.md](REPARTITION.md) pour la répartition entre Jed, Baha, Yass
 src/app/
   app.component.*           Navigation des démonstrations
   color/                    Exercice couleur
-  ttc/                      Composant et calcul TTC pur
+  ttc/                      Composant TTC : signaux et calculs computed
   mini-word/                Directive ngStyle
   rainbow/                  Directive arc-en-ciel et démonstration
   cv/
@@ -61,10 +61,14 @@ src/app/
     todo.service.ts         Logique des tâches
     todo.component.ts       Formulaire + liste, provider local
     week-todo.component.ts  Composition de cinq Todo
-tests/domain.test.ts        Tests des règles métier
+tests/domain.test.ts        Tests des calculs TTC et des services
 ```
 
 Les composants sont standalone. `signal`, `computed`, `input`, `output`, `@if`, `@for` et `inject` suivent les chapitres correspondants du support. Les décorateurs `HostBinding` et `HostListener` sont conservés parce que le TP les demande explicitement, même si le cours présente aussi la propriété `host` (p. 124).
+
+Chaque composant possède trois fichiers : `.component.ts` pour la logique, `.component.html` pour le template et `.component.css` pour ses styles. Les styles partagés restent dans `src/styles.css`.
+
+Le calcul TTC suit la syntaxe du cours : `[(ngModel)]="prix"`, `[(ngModel)]="quantite"` et `[(ngModel)]="tva"` lient les champs aux signaux. Les valeurs `prixUnitaireTTC`, `tauxRemise`, `prixBrutTTC`, `remise` et `prixTotalTTC` sont des `computed` séparés dans `ttc.component.ts`. Les saisies vides, négatives, non finies et les quantités non entières sont refusées ; les résultats sont masqués tant que la saisie est invalide. Les calculs restent dans le composant, sans fichier `ttc-calculation.ts` supplémentaire.
 
 ## Choix et limites
 

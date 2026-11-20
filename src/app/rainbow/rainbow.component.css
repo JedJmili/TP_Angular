@@ -1,0 +1,10 @@
+.rainbow-input {
+  font-size: 24px;
+  border-width: 2px;
+  margin-top: 8px;
+}
+@media (max-width: 650px) {
+  .rainbow-input {
+    font-size: 17px;
+  }
+}

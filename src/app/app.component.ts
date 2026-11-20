@@ -8,11 +8,29 @@ import { TodoComponent } from './todo/todo.component';
 import { WeekTodoComponent } from './todo/week-todo.component';
 
 @Component({
- selector: 'app-root', standalone: true,
- imports: [ColorComponent,TtcComponent,CvComponent,MiniWordComponent,RainbowComponent,TodoComponent,WeekTodoComponent],
- templateUrl: './app.component.html'
+  selector: 'app-root',
+  standalone: true,
+  imports: [
+    ColorComponent,
+    TtcComponent,
+    CvComponent,
+    MiniWordComponent,
+    RainbowComponent,
+    TodoComponent,
+    WeekTodoComponent,
+  ],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
- readonly tabs = ['Couleurs', 'Calcul TTC', 'CVTech', 'Mini Word', 'Arc-en-ciel', 'Todo', 'WeekTodo'];
- readonly active = signal('Couleurs');
+  readonly tabs = [
+    'Couleurs',
+    'Calcul TTC',
+    'CVTech',
+    'Mini Word',
+    'Arc-en-ciel',
+    'Todo',
+    'WeekTodo',
+  ];
+  readonly active = signal('Couleurs');
 }

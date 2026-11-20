@@ -1,0 +1,57 @@
+.cv-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px dashed #d3dfce;
+  border-radius: 12px;
+  min-height: 290px;
+  text-align: center;
+  padding: 20px;
+  background: #fafcf7;
+}
+.empty-icon {
+  font-size: 40px;
+  color: #a0b693;
+}
+.empty-state h3 {
+  font-size: 17px;
+  margin: 15px 0 0;
+}
+.empty-state p {
+  font-size: 12px;
+  color: #7c8974;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: calc(100vw - 50px);
+  background: #fff4db;
+  color: #75561e;
+  border: 1px solid #ead4a9;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 5px 20px #0001;
+  font-size: 13px;
+}
+.toast button {
+  background: none;
+  border: 0;
+  font-size: 22px;
+  color: inherit;
+}
+@media (max-width: 650px) {
+  .cv-columns {
+    grid-template-columns: 1fr;
+  }
+}

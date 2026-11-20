@@ -1,0 +1,54 @@
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">EXERCICE 02 · BAHA</p>
+    <h2>Du prix HT au total TTC.</h2>
+    <p>La remise s'applique automatiquement selon la quantité.</p>
+  </div>
+  <span class="tag">Signals & computed</span>
+</div>
+<div class="panel">
+  <div class="form-grid">
+    <label for="prix">
+      Prix unitaire HT
+      <input id="prix" type="number" min="0" step="0.01" [(ngModel)]="prix" />
+    </label>
+    <label for="quantite">
+      Quantité
+      <input
+        id="quantite"
+        type="number"
+        min="1"
+        step="1"
+        [(ngModel)]="quantite"
+      />
+    </label>
+    <label for="tva">
+      TVA (%)
+      <input id="tva" type="number" min="0" step="0.1" [(ngModel)]="tva" />
+    </label>
+  </div>
+  <p class="hint">
+    10 à 15 pièces : remise de 20 % · Plus de 15 pièces : remise de 30 %.
+  </p>
+</div>
+@if (saisieValide()) {
+  <div class="stats">
+    <div>
+      <span>Prix unitaire TTC</span>
+      <strong>{{ prixUnitaireTTC() | number: '1.2-2' }}</strong>
+    </div>
+    <div>
+      <span>Remise ({{ tauxRemise() | percent }})</span>
+      <strong>{{ remise() | number: '1.2-2' }}</strong>
+    </div>
+    <div class="highlight">
+      <span>Total TTC après remise</span>
+      <strong>{{ prixTotalTTC() | number: '1.2-2' }}</strong>
+    </div>
+  </div>
+} @else {
+  <p class="error" role="alert">
+    Saisissez un prix et une TVA positifs ou nuls, ainsi qu'une quantité entière
+    supérieure ou égale à 1. Le total doit rester un nombre fini.
+  </p>
+}

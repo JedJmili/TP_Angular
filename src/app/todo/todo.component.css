@@ -1,0 +1,73 @@
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.todo-panel {
+  height: 100%;
+}
+.todo-panel form label {
+  margin-bottom: 14px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.todo-list {
+  margin-top: 24px;
+}
+.todo-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.todo-list strong {
+  font-size: 12px;
+}
+.todo-list p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #7a8475;
+  white-space: pre-wrap;
+  margin: 5px 0 0;
+}
+.delete-button {
+  border: 0;
+  background: #eff2e9;
+  color: #64765a;
+  border-radius: 5px;
+  font-size: 18px;
+  width: 25px;
+  flex-shrink: 0;
+}
+.empty-todo {
+  color: #9aa28f;
+  font-size: 11px !important;
+}
+.todo-panel.compact {
+  padding: 16px 12px;
+}
+.compact h3 {
+  font-size: 14px;
+}
+.compact .count {
+  margin-left: 0;
+}
+.compact input,
+.compact textarea {
+  font-size: 11px;
+  padding: 9px 7px;
+}
+.compact .primary {
+  font-size: 10px;
+  padding: 9px 10px;
+}
+.compact .actions {
+  gap: 0;
+}

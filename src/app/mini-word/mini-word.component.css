@@ -1,0 +1,13 @@
+.paper {
+  padding: 30px;
+  margin-top: 22px;
+  min-height: 160px;
+  background: #fafbf5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.paper p {
+  margin: 0;
+  line-height: 1.6;
+}

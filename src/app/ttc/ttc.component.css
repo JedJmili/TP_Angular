@@ -1,0 +1,44 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 10px;
+  background: #f1f5ec;
+  padding: 22px;
+}
+.stats span {
+  font-size: 11px;
+  color: #65745e;
+}
+.stats strong {
+  font:
+    800 29px Manrope,
+    sans-serif;
+}
+.stats .highlight {
+  background: var(--green);
+  color: white;
+}
+.highlight span {
+  color: #d3e1c6;
+}
+@media (max-width: 650px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .stats > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+  }
+}
