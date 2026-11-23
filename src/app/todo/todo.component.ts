@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TodoService } from './todo.service';
 
@@ -15,16 +15,16 @@ export class TodoComponent {
   readonly compact = input(false);
   readonly title = input('Mes tâches');
   readonly error = signal('');
-
-  name = '';
-  content = '';
-
-  canAdd(): boolean {
-    return Boolean(this.name?.trim() && this.content?.trim());
-  }
+  readonly name = signal('');
+  readonly content = signal('');
+  readonly canAdd = computed(() =>
+    Boolean(this.name().trim() && this.content().trim()),
+  );
 
   add(form: NgForm): void {
-    if (this.service.addTodo(this.name, this.content)) {
+    if (this.service.addTodo(this.name(), this.content())) {
+      this.name.set('');
+      this.content.set('');
       form.resetForm({ name: '', content: '' });
       this.error.set('');
       return;

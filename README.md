@@ -70,6 +70,8 @@ Chaque composant possède trois fichiers : `.component.ts` pour la logique, `.co
 
 Le calcul TTC suit la syntaxe du cours : `[(ngModel)]="prix"`, `[(ngModel)]="quantite"` et `[(ngModel)]="tva"` lient les champs aux signaux. Les valeurs `prixUnitaireTTC`, `tauxRemise`, `prixBrutTTC`, `remise` et `prixTotalTTC` sont des `computed` séparés dans `ttc.component.ts`. Les saisies vides, négatives, non finies et les quantités non entières sont refusées ; les résultats sont masqués tant que la saisie est invalide. Les calculs restent dans le composant, sans fichier `ttc-calculation.ts` supplémentaire.
 
+Tous les états mutables de l'interface et des services sont gérés avec les Signals Angular. Les tableaux immuables de configuration (`tabs`, jours et polices) restent de simples constantes puisqu'ils ne changent pas pendant l'exécution.
+
 ## Choix et limites
 
 - Le prix HT est un prix unitaire. Total avant remise = prix HT × quantité × (1 + TVA / 100). La remise porte sur ce total TTC. L'arrondi se fait à l'affichage, à deux décimales. Le TP n'impose pas de devise.

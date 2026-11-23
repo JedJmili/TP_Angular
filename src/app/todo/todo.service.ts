@@ -5,7 +5,7 @@ import { Todo } from './todo.model';
 @Injectable()
 export class TodoService {
   private readonly state = signal<readonly Todo[]>([]);
-  private nextId = 1;
+  private readonly nextId = signal(1);
 
   readonly todos = this.state.asReadonly();
 
@@ -19,9 +19,11 @@ export class TodoService {
 
     if (!normalizedName || !normalizedContent) return false;
 
+    const id = this.nextId();
+    this.nextId.update((value) => value + 1);
     this.state.update((todos) => [
       ...todos,
-      { id: this.nextId++, name: normalizedName, content: normalizedContent },
+      { id, name: normalizedName, content: normalizedContent },
     ]);
     return true;
   }

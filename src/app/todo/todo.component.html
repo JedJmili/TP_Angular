@@ -26,8 +26,8 @@
         required
         maxlength="80"
         autocomplete="off"
-        [(ngModel)]="name"
-        (input)="error.set('')"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event); error.set('')"
         placeholder="Ex. Réviser Angular"
       />
     </label>
@@ -37,8 +37,8 @@
         name="content"
         required
         maxlength="500"
-        [(ngModel)]="content"
-        (input)="error.set('')"
+        [ngModel]="content()"
+        (ngModelChange)="content.set($event); error.set('')"
         placeholder="Que faut-il faire ?"
         rows="2"
       ></textarea>
