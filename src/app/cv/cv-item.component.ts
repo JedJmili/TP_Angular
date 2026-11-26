@@ -1,8 +1,9 @@
 import { Component, input, output } from '@angular/core';
 import { Cv } from './cv.model';
+import { CvImagePipe } from '../shared/cv-image.pipe';
 @Component({
   selector: 'app-cv-item',
-  standalone: true,
+  imports: [CvImagePipe],
   templateUrl: './cv-item.component.html',
   styleUrl: './cv-item.component.css',
 })

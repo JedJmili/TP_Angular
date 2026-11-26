@@ -7,11 +7,15 @@
   <span class="tag">Input / output & services</span>
 </div>
 <div class="cv-columns">
-  <app-cv-list
-    [cvs]="cvService.cvs()"
-    [selectedId]="selected()?.id"
-    (selectCv)="selected.set($event)"
-  />
+  @if (cvs(); as cvs) {
+    <app-cv-list
+      [cvs]="cvs"
+      [selectedId]="selected()?.id"
+      (selectCv)="selected.set($event)"
+    />
+  } @else {
+    <p class="hint" role="status">Chargement des CV…</p>
+  }
   @if (selected(); as cv) {
     <app-cv-detail
       [cv]="cv"

@@ -1,0 +1,19 @@
+<div class="toast-stack" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      class="app-toast"
+      [class.success]="toast.type === 'success'"
+      [class.error]="toast.type === 'error'"
+      [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
+    >
+      <span>{{ toast.message }}</span>
+      <button
+        type="button"
+        aria-label="Fermer la notification"
+        (click)="toastService.dismiss(toast.id)"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>

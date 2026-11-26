@@ -2,7 +2,6 @@ import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-color',
-  standalone: true,
   templateUrl: './color.component.html',
   styleUrl: './color.component.css',
 })

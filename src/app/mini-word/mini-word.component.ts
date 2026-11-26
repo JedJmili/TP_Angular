@@ -3,7 +3,6 @@ import { NgStyle } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-mini-word',
-  standalone: true,
   imports: [NgStyle, FormsModule],
   templateUrl: './mini-word.component.html',
   styleUrl: './mini-word.component.css',

@@ -1,0 +1,44 @@
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">TP2 · PAGE DÉTAIL</p>
+    <h2>Profil complet.</h2>
+    <p>Les données viennent de l'API, avec repli sur les CV de démonstration.</p>
+  </div>
+  <span class="tag">Router & HttpClient</span>
+</div>
+
+<a class="back-link" routerLink="/cv">← Retour à la liste</a>
+
+@if (loading()) {
+  <p class="hint" role="status">Chargement du CV…</p>
+} @else if (cv(); as cv) {
+  <article class="panel details">
+    <img [src]="cv.path | cvImage" alt="" width="96" height="96" />
+    <h3>{{ cv.firstname }} {{ cv.name }}</h3>
+    <p>{{ cv.job }}</p>
+    <dl>
+      <div>
+        <dt>Âge</dt>
+        <dd>{{ cv.age }} ans</dd>
+      </div>
+      <div>
+        <dt>CIN</dt>
+        <dd>{{ cv.cin }}</dd>
+      </div>
+      <div>
+        <dt>Référence</dt>
+        <dd>#{{ cv.id }}</dd>
+      </div>
+    </dl>
+    <button
+      class="danger"
+      type="button"
+      [disabled]="deleting()"
+      (click)="delete(cv)"
+    >
+      {{ deleting() ? 'Suppression…' : 'Supprimer' }}
+    </button>
+  </article>
+} @else {
+  <p class="error" role="alert">Ce CV est introuvable.</p>
+}

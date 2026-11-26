@@ -1,0 +1,78 @@
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">TP2 · AUTHENTIFICATION</p>
+    <h2>Connexion.</h2>
+    <p>Connectez-vous pour consulter les détails et supprimer des CV.</p>
+  </div>
+  <span class="tag">Formulaires & validation</span>
+</div>
+
+<form
+  class="panel login-form"
+  #loginForm="ngForm"
+  (ngSubmit)="login(loginForm)"
+  novalidate
+>
+  <label for="email">Email</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    required
+    email
+    appBlacklistEmail
+    #emailCtrl="ngModel"
+    [ngModel]="email()"
+    (ngModelChange)="email.set($event)"
+    [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)"
+    aria-describedby="email-error"
+  />
+  @if (emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)) {
+    <p id="email-error" class="field-error">
+      @if (emailCtrl.hasError('required')) {
+        L'email est obligatoire.
+      } @else if (emailCtrl.hasError('email')) {
+        Le format de l'email est invalide.
+      } @else if (emailCtrl.hasError('blacklisted')) {
+        Cet email est blacklisté.
+      }
+    </p>
+  }
+
+  <label for="password">Mot de passe</label>
+  <input
+    id="password"
+    name="password"
+    type="password"
+    autocomplete="current-password"
+    required
+    minlength="4"
+    #passwordCtrl="ngModel"
+    [ngModel]="password()"
+    (ngModelChange)="password.set($event)"
+    [attr.aria-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || passwordCtrl.dirty)"
+    aria-describedby="password-error"
+  />
+  @if (passwordCtrl.invalid && (passwordCtrl.touched || passwordCtrl.dirty)) {
+    <p id="password-error" class="field-error">
+      @if (passwordCtrl.hasError('required')) {
+        Le mot de passe est obligatoire.
+      } @else {
+        Le mot de passe doit contenir au moins 4 caractères.
+      }
+    </p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <button
+    class="primary"
+    type="submit"
+    [disabled]="loginForm.invalid || loading()"
+  >
+    {{ loading() ? 'Connexion…' : 'Envoyer' }}
+  </button>
+</form>

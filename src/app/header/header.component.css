@@ -1,0 +1,96 @@
+.topbar {
+  height: 90px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(5vw, 24px);
+  background: #fbfcf8;
+  margin: 0 -5vw 30px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    800 21px Manrope,
+    sans-serif;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--accent);
+  border-radius: 10px;
+  width: 39px;
+  height: 39px;
+}
+.muted {
+  color: #89938b;
+  font-weight: 500;
+}
+.auth-button {
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: white;
+  text-decoration: none;
+}
+.auth-button:hover,
+.auth-button.active {
+  background: #eaf0e4;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+nav a {
+  border: 1px solid transparent;
+  color: #6d7b70;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  text-decoration: none;
+}
+nav a:hover {
+  background: #eaf0e4;
+}
+nav a.active {
+  color: white;
+  background: var(--green);
+}
+.tab-number {
+  font-size: 10px;
+  opacity: 0.55;
+}
+@media (max-width: 650px) {
+  .topbar {
+    height: 72px;
+    padding: 0 20px;
+    margin: 0 -18px 24px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  nav a {
+    font-size: 11px;
+    padding: 10px 8px;
+    gap: 5px;
+  }
+}

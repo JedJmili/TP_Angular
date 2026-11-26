@@ -1,0 +1,22 @@
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 440px;
+}
+.login-form button {
+  margin-top: 14px;
+  align-self: flex-start;
+}
+/* Angular ajoute lui-même ng-invalid / ng-touched / ng-dirty sur les champs :
+   rouge seulement si invalide ET (déjà quitté OU déjà modifié). */
+input.ng-invalid.ng-touched,
+input.ng-invalid.ng-dirty {
+  border-color: #c0392b;
+  outline-color: #c0392b;
+}
+.field-error {
+  margin: 0 0 6px;
+  color: #ac3c35;
+  font-size: 12px;
+}

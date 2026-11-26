@@ -2,7 +2,6 @@ import { Directive, HostBinding, HostListener, signal } from '@angular/core';
 // Le sélecteur empêche l'instanciation sur div, button, checkbox, etc.
 @Directive({
   selector: 'input[type=text][appRainbow],textarea[appRainbow]',
-  standalone: true,
 })
 export class RainbowDirective {
   readonly color = signal('#244a43');

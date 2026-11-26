@@ -3,7 +3,6 @@ import { TodoComponent } from './todo.component';
 
 @Component({
   selector: 'app-week-todo',
-  standalone: true,
   imports: [TodoComponent],
   templateUrl: './week-todo.component.html',
   styleUrl: './week-todo.component.css',

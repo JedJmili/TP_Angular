@@ -1,8 +1,11 @@
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Cv } from './cv.model';
+import { CvImagePipe } from '../shared/cv-image.pipe';
+
 @Component({
   selector: 'app-cv-detail',
-  standalone: true,
+  imports: [RouterLink, CvImagePipe],
   templateUrl: './cv-detail.component.html',
   styleUrl: './cv-detail.component.css',
 })

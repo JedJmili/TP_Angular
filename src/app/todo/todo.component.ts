@@ -4,7 +4,6 @@ import { TodoService } from './todo.service';
 
 @Component({
   selector: 'app-todo',
-  standalone: true,
   imports: [FormsModule],
   providers: [TodoService],
   templateUrl: './todo.component.html',

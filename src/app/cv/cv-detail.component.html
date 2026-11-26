@@ -1,6 +1,6 @@
 <article class="panel cv-detail">
   <img
-    [src]="cv().path"
+    [src]="cv().path | cvImage"
     alt="Portrait fictif du candidat"
     width="80"
     height="80"
@@ -14,7 +14,7 @@
       <dd>{{ cv().age }} ans</dd>
     </div>
     <div>
-      <dt>CIN fictive</dt>
+      <dt>CIN</dt>
       <dd>{{ cv().cin }}</dd>
     </div>
     <div>
@@ -30,4 +30,5 @@
   >
     {{ hired() ? 'Déjà embauché' : 'Embaucher' }}
   </button>
+  <a class="secondary-link" [routerLink]="['/cv', cv().id]">Détails</a>
 </article>

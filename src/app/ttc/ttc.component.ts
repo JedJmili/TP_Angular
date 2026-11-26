@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-ttc',
-  standalone: true,
   imports: [FormsModule, DecimalPipe, PercentPipe],
   templateUrl: './ttc.component.html',
   styleUrl: './ttc.component.css',

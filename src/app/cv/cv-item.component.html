@@ -6,7 +6,7 @@
   [attr.aria-pressed]="selected()"
   (click)="selectCv.emit(cv())"
 >
-  <img [src]="cv().path" alt="" width="42" height="42" />
+  <img [src]="cv().path | cvImage" alt="" width="42" height="42" />
   <span>
     <strong>{{ cv().firstname }} {{ cv().name }}</strong>
     <small>{{ cv().job }}</small>
