@@ -7,12 +7,12 @@ Application web développée avec **Angular**, dans le cadre des TP1 et TP2 du c
 > **Membres:**
 
     · Jemili Jed
-    · Yahyaoui Baha
+    · Yahyaoui Baha Eddine
     · Amdouni Gaith
     · Lamouchi Seif
     · El Jenzri Yassine
     · Khediri Oussama
-    · Rahmouni Mouhamed Aziz
+    · Rahmouni Mohamed Aziz
 
 ---
 
