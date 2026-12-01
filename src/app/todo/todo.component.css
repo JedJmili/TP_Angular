@@ -71,3 +71,46 @@
 .compact .actions {
   gap: 0;
 }
+
+.todo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.todo-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.todo-done strong {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+.todo-done p {
+  opacity: 0.4;
+}
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.filter-bar button {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.filter-bar button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.filter-bar .filter-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}

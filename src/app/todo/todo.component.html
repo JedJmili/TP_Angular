@@ -1,11 +1,10 @@
 @if (!compact()) {
   <div class="section-heading">
     <div>
-      <p class="eyebrow">EXERCICE 07 · GHAITH</p>
+      <p class="eyebrow">EXERCICE 07 · GHAITH & AZIZ</p>
       <h2>Une idée, une tâche.</h2>
       <p>
-        Ajoutez vos tâches, consultez la liste et supprimez les éléments
-        terminés.
+        Ajoutez vos tâches, marquez-les comme terminées et filtrez par statut.
       </p>
     </div>
     <span class="tag">Modèle & service</span>
@@ -15,7 +14,7 @@
 <article class="panel todo-panel" [class.compact]="compact()">
   <h3>
     {{ title() }}
-    <span class="count" aria-live="polite">{{ service.todos().length }}</span>
+    <span class="count" aria-live="polite">{{ service.remaining() }} restante(s)</span>
   </h3>
 
   <form (ngSubmit)="add(todoForm)" #todoForm="ngForm" novalidate>
@@ -60,12 +59,46 @@
     </div>
   </form>
 
+  @if (service.todos().length > 0) {
+    <div class="filter-bar">
+      <button
+        type="button"
+        [class.filter-active]="service.filter() === 'all'"
+        (click)="setFilter('all')"
+      >
+        Toutes ({{ service.todos().length }})
+      </button>
+      <button
+        type="button"
+        [class.filter-active]="service.filter() === 'active'"
+        (click)="setFilter('active')"
+      >
+        En cours ({{ service.remaining() }})
+      </button>
+      <button
+        type="button"
+        [class.filter-active]="service.filter() === 'done'"
+        (click)="setFilter('done')"
+      >
+        Terminées ({{ service.todos().length - service.remaining() }})
+      </button>
+    </div>
+  }
+
   <ul class="todo-list" [attr.aria-label]="'Tâches — ' + title()">
-    @for (todo of service.todos(); track todo.id) {
-      <li>
-        <div>
-          <strong>{{ todo.name }}</strong>
-          <p>{{ todo.content }}</p>
+    @for (todo of service.filteredTodos(); track todo.id) {
+      <li [class.todo-done]="todo.done">
+        <div class="todo-row">
+          <input
+            type="checkbox"
+            [checked]="todo.done"
+            (change)="service.toggleTodo(todo.id)"
+            [attr.aria-label]="'Marquer ' + todo.name + (todo.done ? ' comme non terminée' : ' comme terminée')"
+          />
+          <div>
+            <strong>{{ todo.name }}</strong>
+            <p>{{ todo.content }}</p>
+          </div>
         </div>
         <button
           class="delete-button"

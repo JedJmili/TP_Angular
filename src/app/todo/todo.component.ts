@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { TodoService } from './todo.service';
+import { TodoFilter, TodoService } from './todo.service';
 
 @Component({
   selector: 'app-todo',
@@ -30,5 +30,9 @@ export class TodoComponent {
     }
 
     this.error.set('Le nom et le contenu sont obligatoires.');
+  }
+
+  setFilter(filter: TodoFilter): void {
+    this.service.setFilter(filter);
   }
 }
