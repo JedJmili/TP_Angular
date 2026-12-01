@@ -6,10 +6,21 @@
   </div>
   <span class="tag">Input / output & services</span>
 </div>
+
+<div class="search-bar">
+  <input
+    type="search"
+    placeholder="Rechercher par nom, prénom ou poste…"
+    [ngModel]="searchQuery()"
+    (ngModelChange)="searchQuery.set($event)"
+    aria-label="Rechercher un candidat"
+  />
+</div>
+
 <div class="cv-columns">
   @if (cvs(); as cvs) {
     <app-cv-list
-      [cvs]="cvs"
+      [cvs]="cvs | cvSearch: searchQuery()"
       [selectedId]="selected()?.id"
       (selectCv)="selected.set($event)"
     />
